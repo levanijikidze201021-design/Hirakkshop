@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hirakkshop | Tech Store</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#09090f; color:#f5f3ff; font-family:Arial,sans-serif; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:20px 8%; background:#11111b; border-bottom:1px solid #29293a; position:sticky; top:0; z-index:5; }
+    .logo { font-size:27px; font-weight:800; letter-spacing:-1px; }
+    .logo span { color:#a855f7; }
+    .cart-pill { background:#a855f7; padding:10px 15px; border-radius:10px; font-weight:bold; }
+    .hero { text-align:center; padding:76px 20px; background:radial-gradient(ellipse at top,#342052 0%,#171226 38%,#09090f 78%); }
+    .eyebrow { color:#c084fc; text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:bold; }
+    .hero h1 { font-size:clamp(34px,6vw,58px); margin:14px 0; }
+    .hero h1 span { color:#c084fc; }
+    .hero p { color:#aaa6b8; margin-bottom:25px; }
+    button { cursor:pointer; border:0; border-radius:9px; padding:12px 17px; background:#a855f7; color:white; font-weight:bold; }
+    button:hover { background:#9333ea; }
+    .wrap { padding:45px 8%; max-width:1300px; margin:auto; }
+    .section-title { font-size:29px; margin-bottom:22px; }
+    .product-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:22px; }
+    .product { background:#15151f; border:1px solid #29293a; border-radius:16px; overflow:hidden; transition:.25s; }
+    .product:hover { transform:translateY(-5px); border-color:#a855f7; }
+    .photo-gallery { display:grid; grid-template-columns:1fr 1fr; gap:5px; background:#222033; }
+    .photo-gallery img { width:100%; height:210px; object-fit:cover; display:block; min-width:0; }
+    .product-body { padding:19px; }
+    .tag { display:inline-block; color:#d8b4fe; background:#352047; border-radius:20px; padding:5px 9px; font-size:11px; margin-bottom:10px; }
+    .product h3 { font-size:20px; margin-bottom:9px; }
+    .description { color:#aaa6b8; font-size:14px; line-height:1.55; min-height:44px; }
+    .specs { color:#d5d0df; font-size:13px; line-height:1.8; margin:13px 0; }
+    .price-row { display:flex; justify-content:space-between; align-items:center; margin:14px 0; }
+    .price { font-size:25px; font-weight:800; color:#c084fc; }
+    .cart-section { margin-top:42px; padding:24px; background:#15151f; border:1px solid #29293a; border-radius:16px; }
+    #cart-items { margin:16px 0; color:#d5d0df; line-height:2.1; }
+    .remove { background:#b91c1c; padding:5px 9px; margin-left:8px; font-size:12px; }
+    .empty { color:#aaa6b8; }
+    footer { text-align:center; padding:27px; background:#11111b; color:#888; margin-top:45px; font-size:13px; }
+    @media(max-width:600px) {
+      header { padding:16px 5%; }
+      .wrap { padding:35px 5%; }
+      .photo-gallery img { height:160px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Hirakk<span>shop.</span></div>
+    <div class="cart-pill">🛒 კალათა: <span id="cart-count">0</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Hirakkshop tech store</div>
+    <h1>Upgrade Your <span>Setup.</span></h1>
+    <p>ტექნიკა, რომელიც შენს შესაძლებლობებს ახალ დონეზე აიყვანს.</p>
+    <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">პროდუქტების ნახვა</button>
+  </section>
+
+  <main class="wrap" id="products">
+    <h2 class="section-title">🔥 გასაყიდი პროდუქტები</h2>
+    <div class="product-grid">
+      <article class="product">
+        <div class="photo-gallery">
+          <img src="images/asus-rog-top.png" alt="ASUS ROG Strix G17 — დახურული ლეპტოპი">
+          <img src="images/asus-rog-front.png" alt="ASUS ROG Strix G17 — გახსნილი ლეპტოპი">
+        </div>
+        <div class="product-body">
+          <span class="tag">GAMING LAPTOP</span>
+          <h3>ASUS ROG Strix G17</h3>
+          <p class="description">იყიდება ერთი ASUS ROG გეიმერული ლეპტოპი. განცხადებაში მოცემულია ერთი და იმავე ლეპტოპის ორი ფოტო.</p>
+          <div class="specs">
+            • Intel Core i7-9750H<br>
+            • NVIDIA GeForce GTX 1660 Ti 6GB<br>
+            • 16GB RAM<br>
+            • 144Hz IPS / 3ms ეკრანი<br>
+            • მდგომარეობა: გამოყენებული<br>
+            • შენიშვნა: ჩაშენებული დინამიკის ბასის მემბრანა დაზიანებულია
+          </div>
+          <div class="price-row"><span class="price">1300 ₾</span><span class="tag">იყიდება</span></div>
+          <button onclick="addToCart('ASUS ROG Strix G17',1300)">კალათაში დამატება</button>
+        </div>
+      </article>
+    </div>
+
+    <section class="cart-section">
+      <h2>🛒 შენი კალათა</h2>
+      <div id="cart-items" class="empty">კალათა ცარიელია.</div>
+      <h3>ჯამი: <span id="total">0</span> ₾</h3>
+      <p style="color:#999;font-size:12px;margin-top:10px">ეს არის დემო კალათა — შეკვეთისა და ონლაინ გადახდის ფუნქცია ჯერ არ არის ჩართული.</p>
+    </section>
+  </main>
+
+  <footer>© 2026 Hirakkshop. ყველა უფლება დაცულია.</footer>
+
+  <script>
+    const cart = [];
+    function addToCart(name, price) {
+      cart.push({name, price});
+      updateCart();
+    }
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+    function updateCart() {
+      document.getElementById('cart-count').textContent = cart.length;
+      const items = document.getElementById('cart-items');
+      if (!cart.length) {
+        items.textContent = 'კალათა ცარიელია.';
+        items.className = 'empty';
+      } else {
+        items.className = '';
+        items.innerHTML = cart.map((item, i) =>
+          `<div>${item.name} — ${item.price} ₾ <button class="remove" onclick="removeFromCart(${i})">წაშლა</button></div>`
+        ).join('');
+      }
+      document.getElementById('total').textContent =
+        cart.reduce((sum, item) => sum + item.price, 0);
+    }
+  </script>
+</body>
+</html>
